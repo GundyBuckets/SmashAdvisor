@@ -1,63 +1,55 @@
-import React from 'react';
+// src/components/CharacterTile.tsx
+import React, { useState } from 'react';
 import type { RosterEntry } from '../data/roster.js';
 
 interface CharacterTileProps {
-  character: RosterEntry;
+  entry: RosterEntry;
   isPlayer: boolean;
   isOpponent: boolean;
-  onSelect: (id: string) => void;
+  onSelect: () => void;
 }
 
 export const CharacterTile: React.FC<CharacterTileProps> = ({
-  character,
+  entry,
   isPlayer,
   isOpponent,
   onSelect,
 }) => {
-  let borderClass = 'border-slate-800 hover:border-slate-600 bg-slate-800/60';
-  let badgeLabel = null;
+  const [imgError, setImgError] = useState(false);
 
-  if (isPlayer) {
-    borderClass = 'border-blue-500 bg-blue-950/40 ring-2 ring-blue-500/50';
-    badgeLabel = 'P1';
-  } else if (isOpponent) {
-    borderClass = 'border-rose-500 bg-rose-950/40 ring-2 ring-rose-500/50';
-    badgeLabel = 'CPU';
-  }
+  const initials = entry.name
+    .split(/[\s/&]+/)
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
+  const borderStyle = isPlayer
+    ? 'border-blue-500 bg-blue-950/40 ring-1 ring-blue-500/50'
+    : isOpponent
+      ? 'border-rose-500 bg-rose-950/40 ring-1 ring-rose-500/50'
+      : 'border-slate-800 bg-slate-900/80 hover:border-slate-600 hover:bg-slate-800/80';
 
   return (
     <button
       type="button"
-      onClick={() => onSelect(character.id)}
-      className={`relative flex flex-col items-center justify-center p-2 rounded-lg border transition-all duration-150 min-h-[72px] min-w-[72px] cursor-pointer focus:outline-none ${borderClass}`}
-      aria-label={`Select ${character.name}`}
+      onClick={onSelect}
+      aria-label={entry.name}
+      className={`flex aspect-square items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer ${borderStyle}`}
     >
-      {badgeLabel && (
-        <span
-          className={`absolute top-1 right-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${
-            isPlayer ? 'bg-blue-500 text-white' : 'bg-rose-500 text-white'
-          }`}
-        >
-          {badgeLabel}
-        </span>
-      )}
-      <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center overflow-hidden mb-1">
+      {!imgError ? (
         <img
-          src={character.iconPath}
-          alt={character.name}
-          className="w-full h-full object-contain"
-          onError={(e) => {
-            // Fallback placeholder if image asset is missing
-            (e.target as HTMLElement).style.display = 'none';
-          }}
+          src={entry.iconPath}
+          alt={`${entry.name} stock icon`}
+          loading="lazy"
+          onError={() => setImgError(true)}
+          className="w-12 h-12 object-contain select-none pointer-events-none"
         />
-        <span className="text-xs font-bold text-slate-300 select-none">
-          {character.name.slice(0, 2).toUpperCase()}
-        </span>
-      </div>
-      <span className="text-xs font-medium text-slate-200 text-center truncate w-full">
-        {character.name}
-      </span>
+      ) : (
+        <div className="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">
+          {initials}
+        </div>
+      )}
     </button>
   );
 };

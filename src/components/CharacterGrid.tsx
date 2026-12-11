@@ -76,7 +76,7 @@ export const CharacterGrid: React.FC<CharacterGridProps> = ({
           {filteredRoster.map((entry) => (
             <CharacterTile
               key={entry.id}
-              character={entry}
+              entry={entry}
               isPlayer={selectedPlayerId === entry.id}
               isOpponent={selectedOpponentId === entry.id}
               onSelect={() => {

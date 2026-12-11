@@ -1,5 +1,6 @@
 // src/utils/matchupResolver.test.ts
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
 import type { CharacterProfile } from '../types/matchup.js';
 import { roster } from '../data/roster.js';
 import { characterRegistry } from '../data/characters/index.js';
@@ -22,6 +23,18 @@ describe('SmashAdvisor Data Integrity & Matchup Resolver', () => {
 
     expect(registeredCharacters.length).toBe(roster.length);
   });
+
+
+it('verifies every character icon file physically exists in public/icons/', () => {
+  for (const char of registeredCharacters) {
+    const relativePath = char.iconPath.replace(/^\//, '');
+    const fullDiskPath = new URL(`../../public/${relativePath}`, import.meta.url);
+    expect(
+      existsSync(fullDiskPath),
+      `Missing icon file on disk for ${char.displayName}: ${fullDiskPath}`
+    ).toBe(true);
+  }
+});
 
   it('validates baseline metadata and icon paths for every registered character', () => {
     for (const char of registeredCharacters) {
