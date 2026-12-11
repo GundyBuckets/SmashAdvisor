@@ -34,8 +34,7 @@ export const CharacterTile: React.FC<CharacterTileProps> = ({
     <button
       type="button"
       onClick={onSelect}
-      aria-label={entry.name}
-      className={`flex aspect-square items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer ${borderStyle}`}
+      className={`flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl border min-h-18 min-w-11 transition-colors cursor-pointer ${borderStyle}`}
     >
       {!imgError ? (
         <img
@@ -43,13 +42,16 @@ export const CharacterTile: React.FC<CharacterTileProps> = ({
           alt={`${entry.name} stock icon`}
           loading="lazy"
           onError={() => setImgError(true)}
-          className="w-12 h-12 object-contain select-none pointer-events-none"
+          className="w-10 h-10 object-contain select-none pointer-events-none"
         />
       ) : (
-        <div className="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">
+        <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">
           {initials}
         </div>
       )}
+      <span className="text-[11px] font-medium text-slate-200 text-center leading-tight line-clamp-1 w-full">
+        {entry.name}
+      </span>
     </button>
   );
 };

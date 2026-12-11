@@ -49,7 +49,7 @@ export default function App() {
             SmashAdvisor
           </h1>
           <span className="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
-            v0.3 Dev Build
+            v1.0
           </span>
         </div>
       </header>
